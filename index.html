@@ -200,9 +200,9 @@ byId('sound').onclick = () => { sound = !sound; reflectSound(); try { localStora
 for (const button of document.querySelectorAll('[data-history]')) button.onclick = () => { clearConfirmation(false); byId('history').showModal(); };
 byId('close').onclick = () => byId('history').close();
 byId('history').onclick = event => { if (event.target === byId('history')) byId('history').close(); };
-byId('clear').onclick = () => clearConfirmation(true);
-byId('cancel-clear').onclick = () => clearConfirmation(false);
-byId('confirm-clear').onclick = () => { storeHistory([]); clearConfirmation(false); };
+byId('clear').onclick = () => { clearConfirmation(true); byId('cancel-clear').focus(); };
+byId('cancel-clear').onclick = () => { clearConfirmation(false); byId('clear').focus(); };
+byId('confirm-clear').onclick = () => { storeHistory([]); clearConfirmation(false); byId('close').focus(); };
 window.addEventListener('storage', event => {
   if (!temporary && (!event.key || event.key === historyKey)) { history = readHistory(); renderHistory(); }
   if (!event.key || event.key === soundKey) { try { sound = localStorage.getItem(soundKey) === 'on'; reflectSound(); } catch {} }
